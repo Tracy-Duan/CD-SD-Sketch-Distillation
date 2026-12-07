@@ -1,0 +1,153 @@
+{
+  "rule": {
+    "row_a": "Top-6 TU-Berlin classes by net (E3 - E1) SV gain (tie-break class_id asc); first test index with E1!=y and E3==y",
+    "row_b": "Top-6 Quick, Draw! classes by net (E3 - E1) SV gain (tie-break class_id asc); first test index with E1!=y and E3==y",
+    "row_c": "First 3 distinct-class TU-Berlin and first 3 distinct-class Quick, Draw! SV regressions (E1==y and E3!=y)"
+  },
+  "samples": [
+    {
+      "domain": "TU",
+      "test_index": 1201,
+      "type": "corrected",
+      "y_true": "crown",
+      "e1_pred_sv": "backpack",
+      "e3_pred_sv": "crown"
+    },
+    {
+      "domain": "TU",
+      "test_index": 5,
+      "type": "corrected",
+      "y_true": "airplane",
+      "e1_pred_sv": "violin",
+      "e3_pred_sv": "airplane"
+    },
+    {
+      "domain": "TU",
+      "test_index": 41,
+      "type": "corrected",
+      "y_true": "cat",
+      "e1_pred_sv": "tiger",
+      "e3_pred_sv": "cat"
+    },
+    {
+      "domain": "TU",
+      "test_index": 139,
+      "type": "corrected",
+      "y_true": "banana",
+      "e1_pred_sv": "moon",
+      "e3_pred_sv": "banana"
+    },
+    {
+      "domain": "TU",
+      "test_index": 300,
+      "type": "corrected",
+      "y_true": "piano",
+      "e1_pred_sv": "mailbox",
+      "e3_pred_sv": "piano"
+    },
+    {
+      "domain": "TU",
+      "test_index": 672,
+      "type": "corrected",
+      "y_true": "owl",
+      "e1_pred_sv": "strawberry",
+      "e3_pred_sv": "owl"
+    },
+    {
+      "domain": "QD",
+      "test_index": 6141,
+      "type": "corrected",
+      "y_true": "pickup truck",
+      "e1_pred_sv": "truck",
+      "e3_pred_sv": "pickup truck"
+    },
+    {
+      "domain": "QD",
+      "test_index": 13869,
+      "type": "corrected",
+      "y_true": "bush",
+      "e1_pred_sv": "cloud",
+      "e3_pred_sv": "bush"
+    },
+    {
+      "domain": "QD",
+      "test_index": 8283,
+      "type": "corrected",
+      "y_true": "dog",
+      "e1_pred_sv": "pig",
+      "e3_pred_sv": "dog"
+    },
+    {
+      "domain": "QD",
+      "test_index": 9370,
+      "type": "corrected",
+      "y_true": "kangaroo",
+      "e1_pred_sv": "airplane",
+      "e3_pred_sv": "kangaroo"
+    },
+    {
+      "domain": "QD",
+      "test_index": 10280,
+      "type": "corrected",
+      "y_true": "panda",
+      "e1_pred_sv": "owl",
+      "e3_pred_sv": "panda"
+    },
+    {
+      "domain": "QD",
+      "test_index": 22340,
+      "type": "corrected",
+      "y_true": "violin",
+      "e1_pred_sv": "scissors",
+      "e3_pred_sv": "violin"
+    },
+    {
+      "domain": "TU",
+      "test_index": 28,
+      "type": "regression",
+      "y_true": "bicycle",
+      "e1_pred_sv": "bicycle",
+      "e3_pred_sv": "motorbike"
+    },
+    {
+      "domain": "TU",
+      "test_index": 71,
+      "type": "regression",
+      "y_true": "cloud",
+      "e1_pred_sv": "cloud",
+      "e3_pred_sv": "airplane"
+    },
+    {
+      "domain": "TU",
+      "test_index": 97,
+      "type": "regression",
+      "y_true": "house",
+      "e1_pred_sv": "house",
+      "e3_pred_sv": "barn"
+    },
+    {
+      "domain": "QD",
+      "test_index": 18,
+      "type": "regression",
+      "y_true": "airplane",
+      "e1_pred_sv": "airplane",
+      "e3_pred_sv": "hat"
+    },
+    {
+      "domain": "QD",
+      "test_index": 229,
+      "type": "regression",
+      "y_true": "apple",
+      "e1_pred_sv": "apple",
+      "e3_pred_sv": "moon"
+    },
+    {
+      "domain": "QD",
+      "test_index": 360,
+      "type": "regression",
+      "y_true": "bicycle",
+      "e1_pred_sv": "bicycle",
+      "e3_pred_sv": "motorbike"
+    }
+  ]
+}

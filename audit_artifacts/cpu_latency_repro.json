@@ -1,0 +1,800 @@
+{
+  "environment": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "python": "3.13.14",
+    "cpu": "Intel(R) Core(TM) i9-14900HX",
+    "power_scheme": "电源方案 GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (平衡)",
+    "battery_status": "2",
+    "estimated_charge_pct": "100",
+    "ac_connected": true
+  },
+  "protocol": {
+    "dtype": "fp32",
+    "n_independent_processes": 5,
+    "student_warmup": 15,
+    "student_runs_per_proc": 200,
+    "vit_warmup": 5,
+    "vit_runs_per_proc": 30,
+    "tta_scope": "flip + forward + softmax probability average"
+  },
+  "summary": {
+    "threads_4": {
+      "mobilenet_v3_small": {
+        "sv_ms": {
+          "median": 2.11,
+          "min": 2.11,
+          "max": 2.18,
+          "all": [
+            2.14,
+            2.11,
+            2.18,
+            2.11,
+            2.11
+          ]
+        },
+        "tta_seq_ms": {
+          "median": 4.25,
+          "min": 4.18,
+          "max": 4.54,
+          "all": [
+            4.43,
+            4.19,
+            4.54,
+            4.25,
+            4.18
+          ]
+        },
+        "tta_bat_ms": {
+          "median": 4.26,
+          "min": 4.14,
+          "max": 4.4,
+          "all": [
+            4.31,
+            4.26,
+            4.4,
+            4.14,
+            4.26
+          ]
+        }
+      },
+      "efficientnet_b0": {
+        "sv_ms": {
+          "median": 4.08,
+          "min": 4.03,
+          "max": 4.4,
+          "all": [
+            4.4,
+            4.07,
+            4.08,
+            4.03,
+            4.13
+          ]
+        },
+        "tta_seq_ms": {
+          "median": 8.34,
+          "min": 8.33,
+          "max": 8.61,
+          "all": [
+            8.61,
+            8.33,
+            8.33,
+            8.48,
+            8.34
+          ]
+        },
+        "tta_bat_ms": {
+          "median": 8.31,
+          "min": 8.21,
+          "max": 8.81,
+          "all": [
+            8.81,
+            8.21,
+            8.23,
+            8.31,
+            8.5
+          ]
+        }
+      },
+      "sketch_resnet": {
+        "sv_ms": {
+          "median": 3.99,
+          "min": 3.97,
+          "max": 4.37,
+          "all": [
+            4.37,
+            3.97,
+            4.05,
+            3.99,
+            3.98
+          ]
+        },
+        "tta_seq_ms": {
+          "median": 7.97,
+          "min": 7.87,
+          "max": 8.6,
+          "all": [
+            8.6,
+            7.87,
+            8.04,
+            7.91,
+            7.97
+          ]
+        },
+        "tta_bat_ms": {
+          "median": 7.47,
+          "min": 7.33,
+          "max": 7.84,
+          "all": [
+            7.84,
+            7.33,
+            7.51,
+            7.43,
+            7.47
+          ]
+        }
+      },
+      "resnet18": {
+        "sv_ms": {
+          "median": 3.82,
+          "min": 3.8,
+          "max": 3.94,
+          "all": [
+            3.94,
+            3.8,
+            3.8,
+            3.83,
+            3.82
+          ]
+        },
+        "tta_seq_ms": {
+          "median": 7.81,
+          "min": 7.61,
+          "max": 8.38,
+          "all": [
+            8.38,
+            7.86,
+            7.81,
+            7.61,
+            7.68
+          ]
+        },
+        "tta_bat_ms": {
+          "median": 6.98,
+          "min": 6.94,
+          "max": 7.51,
+          "all": [
+            7.51,
+            7.12,
+            6.98,
+            6.94,
+            6.96
+          ]
+        }
+      },
+      "convnext_tiny": {
+        "sv_ms": {
+          "median": 5.34,
+          "min": 5.24,
+          "max": 5.5,
+          "all": [
+            5.5,
+            5.49,
+            5.24,
+            5.3,
+            5.34
+          ]
+        },
+        "tta_seq_ms": {
+          "median": 10.75,
+          "min": 10.65,
+          "max": 11.23,
+          "all": [
+            11.23,
+            10.9,
+            10.7,
+            10.75,
+            10.65
+          ]
+        },
+        "tta_bat_ms": {
+          "median": 6.89,
+          "min": 6.87,
+          "max": 7.32,
+          "all": [
+            7.32,
+            6.89,
+            6.89,
+            6.87,
+            6.9
+          ]
+        }
+      },
+      "vit_b_16_224": {
+        "sv_ms": {
+          "median": 73.95,
+          "min": 73.76,
+          "max": 75.79,
+          "all": [
+            74.66,
+            75.79,
+            73.91,
+            73.76,
+            73.95
+          ]
+        }
+      }
+    },
+    "threads_1": {
+      "mobilenet_v3_small": {
+        "sv_ms": {
+          "median": 2.08,
+          "min": 2.05,
+          "max": 2.15,
+          "all": [
+            2.05,
+            2.06,
+            2.08,
+            2.15,
+            2.14
+          ]
+        },
+        "tta_seq_ms": {
+          "median": 4.21,
+          "min": 4.16,
+          "max": 4.32,
+          "all": [
+            4.21,
+            4.17,
+            4.16,
+            4.23,
+            4.32
+          ]
+        },
+        "tta_bat_ms": {
+          "median": 2.44,
+          "min": 2.4,
+          "max": 2.56,
+          "all": [
+            2.51,
+            2.44,
+            2.43,
+            2.4,
+            2.56
+          ]
+        }
+      },
+      "efficientnet_b0": {
+        "sv_ms": {
+          "median": 4.79,
+          "min": 4.65,
+          "max": 5.0,
+          "all": [
+            4.65,
+            4.72,
+            4.79,
+            5.0,
+            4.84
+          ]
+        },
+        "tta_seq_ms": {
+          "median": 9.81,
+          "min": 9.42,
+          "max": 9.89,
+          "all": [
+            9.42,
+            9.81,
+            9.59,
+            9.88,
+            9.89
+          ]
+        },
+        "tta_bat_ms": {
+          "median": 6.27,
+          "min": 6.1,
+          "max": 6.45,
+          "all": [
+            6.1,
+            6.27,
+            6.16,
+            6.42,
+            6.45
+          ]
+        }
+      },
+      "sketch_resnet": {
+        "sv_ms": {
+          "median": 8.72,
+          "min": 8.57,
+          "max": 8.97,
+          "all": [
+            8.79,
+            8.72,
+            8.57,
+            8.67,
+            8.97
+          ]
+        },
+        "tta_seq_ms": {
+          "median": 17.56,
+          "min": 17.32,
+          "max": 18.08,
+          "all": [
+            17.56,
+            17.32,
+            17.47,
+            18.08,
+            17.73
+          ]
+        },
+        "tta_bat_ms": {
+          "median": 16.82,
+          "min": 16.52,
+          "max": 17.14,
+          "all": [
+            16.82,
+            16.82,
+            16.52,
+            16.54,
+            17.14
+          ]
+        }
+      },
+      "resnet18": {
+        "sv_ms": {
+          "median": 9.22,
+          "min": 9.06,
+          "max": 9.34,
+          "all": [
+            9.22,
+            9.06,
+            9.07,
+            9.26,
+            9.34
+          ]
+        },
+        "tta_seq_ms": {
+          "median": 18.51,
+          "min": 18.04,
+          "max": 18.79,
+          "all": [
+            18.65,
+            18.51,
+            18.04,
+            18.36,
+            18.79
+          ]
+        },
+        "tta_bat_ms": {
+          "median": 19.22,
+          "min": 18.99,
+          "max": 19.51,
+          "all": [
+            19.39,
+            19.22,
+            19.08,
+            18.99,
+            19.51
+          ]
+        }
+      },
+      "convnext_tiny": {
+        "sv_ms": {
+          "median": 10.1,
+          "min": 10.0,
+          "max": 10.35,
+          "all": [
+            10.1,
+            10.19,
+            10.04,
+            10.35,
+            10.0
+          ]
+        },
+        "tta_seq_ms": {
+          "median": 20.15,
+          "min": 20.0,
+          "max": 20.68,
+          "all": [
+            20.29,
+            20.15,
+            20.14,
+            20.68,
+            20.0
+          ]
+        },
+        "tta_bat_ms": {
+          "median": 15.22,
+          "min": 15.17,
+          "max": 15.48,
+          "all": [
+            15.22,
+            15.18,
+            15.48,
+            15.3,
+            15.17
+          ]
+        }
+      },
+      "vit_b_16_224": {
+        "sv_ms": {
+          "median": 264.96,
+          "min": 259.61,
+          "max": 265.6,
+          "all": [
+            259.61,
+            260.14,
+            265.6,
+            265.35,
+            264.96
+          ]
+        }
+      }
+    }
+  },
+  "raw_runs": {
+    "threads_4": [
+      {
+        "threads": 4,
+        "torch": "2.9.1+cu126",
+        "pid": 26808,
+        "models": {
+          "mobilenet_v3_small": {
+            "sv_ms": 2.14,
+            "tta_seq_ms": 4.43,
+            "tta_bat_ms": 4.31
+          },
+          "efficientnet_b0": {
+            "sv_ms": 4.4,
+            "tta_seq_ms": 8.61,
+            "tta_bat_ms": 8.81
+          },
+          "sketch_resnet": {
+            "sv_ms": 4.37,
+            "tta_seq_ms": 8.6,
+            "tta_bat_ms": 7.84
+          },
+          "resnet18": {
+            "sv_ms": 3.94,
+            "tta_seq_ms": 8.38,
+            "tta_bat_ms": 7.51
+          },
+          "convnext_tiny": {
+            "sv_ms": 5.5,
+            "tta_seq_ms": 11.23,
+            "tta_bat_ms": 7.32
+          },
+          "vit_b_16_224": {
+            "sv_ms": 74.66
+          }
+        },
+        "run_idx": 1
+      },
+      {
+        "threads": 4,
+        "torch": "2.9.1+cu126",
+        "pid": 8332,
+        "models": {
+          "mobilenet_v3_small": {
+            "sv_ms": 2.11,
+            "tta_seq_ms": 4.19,
+            "tta_bat_ms": 4.26
+          },
+          "efficientnet_b0": {
+            "sv_ms": 4.07,
+            "tta_seq_ms": 8.33,
+            "tta_bat_ms": 8.21
+          },
+          "sketch_resnet": {
+            "sv_ms": 3.97,
+            "tta_seq_ms": 7.87,
+            "tta_bat_ms": 7.33
+          },
+          "resnet18": {
+            "sv_ms": 3.8,
+            "tta_seq_ms": 7.86,
+            "tta_bat_ms": 7.12
+          },
+          "convnext_tiny": {
+            "sv_ms": 5.49,
+            "tta_seq_ms": 10.9,
+            "tta_bat_ms": 6.89
+          },
+          "vit_b_16_224": {
+            "sv_ms": 75.79
+          }
+        },
+        "run_idx": 2
+      },
+      {
+        "threads": 4,
+        "torch": "2.9.1+cu126",
+        "pid": 30172,
+        "models": {
+          "mobilenet_v3_small": {
+            "sv_ms": 2.18,
+            "tta_seq_ms": 4.54,
+            "tta_bat_ms": 4.4
+          },
+          "efficientnet_b0": {
+            "sv_ms": 4.08,
+            "tta_seq_ms": 8.33,
+            "tta_bat_ms": 8.23
+          },
+          "sketch_resnet": {
+            "sv_ms": 4.05,
+            "tta_seq_ms": 8.04,
+            "tta_bat_ms": 7.51
+          },
+          "resnet18": {
+            "sv_ms": 3.8,
+            "tta_seq_ms": 7.81,
+            "tta_bat_ms": 6.98
+          },
+          "convnext_tiny": {
+            "sv_ms": 5.24,
+            "tta_seq_ms": 10.7,
+            "tta_bat_ms": 6.89
+          },
+          "vit_b_16_224": {
+            "sv_ms": 73.91
+          }
+        },
+        "run_idx": 3
+      },
+      {
+        "threads": 4,
+        "torch": "2.9.1+cu126",
+        "pid": 19024,
+        "models": {
+          "mobilenet_v3_small": {
+            "sv_ms": 2.11,
+            "tta_seq_ms": 4.25,
+            "tta_bat_ms": 4.14
+          },
+          "efficientnet_b0": {
+            "sv_ms": 4.03,
+            "tta_seq_ms": 8.48,
+            "tta_bat_ms": 8.31
+          },
+          "sketch_resnet": {
+            "sv_ms": 3.99,
+            "tta_seq_ms": 7.91,
+            "tta_bat_ms": 7.43
+          },
+          "resnet18": {
+            "sv_ms": 3.83,
+            "tta_seq_ms": 7.61,
+            "tta_bat_ms": 6.94
+          },
+          "convnext_tiny": {
+            "sv_ms": 5.3,
+            "tta_seq_ms": 10.75,
+            "tta_bat_ms": 6.87
+          },
+          "vit_b_16_224": {
+            "sv_ms": 73.76
+          }
+        },
+        "run_idx": 4
+      },
+      {
+        "threads": 4,
+        "torch": "2.9.1+cu126",
+        "pid": 26872,
+        "models": {
+          "mobilenet_v3_small": {
+            "sv_ms": 2.11,
+            "tta_seq_ms": 4.18,
+            "tta_bat_ms": 4.26
+          },
+          "efficientnet_b0": {
+            "sv_ms": 4.13,
+            "tta_seq_ms": 8.34,
+            "tta_bat_ms": 8.5
+          },
+          "sketch_resnet": {
+            "sv_ms": 3.98,
+            "tta_seq_ms": 7.97,
+            "tta_bat_ms": 7.47
+          },
+          "resnet18": {
+            "sv_ms": 3.82,
+            "tta_seq_ms": 7.68,
+            "tta_bat_ms": 6.96
+          },
+          "convnext_tiny": {
+            "sv_ms": 5.34,
+            "tta_seq_ms": 10.65,
+            "tta_bat_ms": 6.9
+          },
+          "vit_b_16_224": {
+            "sv_ms": 73.95
+          }
+        },
+        "run_idx": 5
+      }
+    ],
+    "threads_1": [
+      {
+        "threads": 1,
+        "torch": "2.9.1+cu126",
+        "pid": 19368,
+        "models": {
+          "mobilenet_v3_small": {
+            "sv_ms": 2.05,
+            "tta_seq_ms": 4.21,
+            "tta_bat_ms": 2.51
+          },
+          "efficientnet_b0": {
+            "sv_ms": 4.65,
+            "tta_seq_ms": 9.42,
+            "tta_bat_ms": 6.1
+          },
+          "sketch_resnet": {
+            "sv_ms": 8.79,
+            "tta_seq_ms": 17.56,
+            "tta_bat_ms": 16.82
+          },
+          "resnet18": {
+            "sv_ms": 9.22,
+            "tta_seq_ms": 18.65,
+            "tta_bat_ms": 19.39
+          },
+          "convnext_tiny": {
+            "sv_ms": 10.1,
+            "tta_seq_ms": 20.29,
+            "tta_bat_ms": 15.22
+          },
+          "vit_b_16_224": {
+            "sv_ms": 259.61
+          }
+        },
+        "run_idx": 1
+      },
+      {
+        "threads": 1,
+        "torch": "2.9.1+cu126",
+        "pid": 29020,
+        "models": {
+          "mobilenet_v3_small": {
+            "sv_ms": 2.06,
+            "tta_seq_ms": 4.17,
+            "tta_bat_ms": 2.44
+          },
+          "efficientnet_b0": {
+            "sv_ms": 4.72,
+            "tta_seq_ms": 9.81,
+            "tta_bat_ms": 6.27
+          },
+          "sketch_resnet": {
+            "sv_ms": 8.72,
+            "tta_seq_ms": 17.32,
+            "tta_bat_ms": 16.82
+          },
+          "resnet18": {
+            "sv_ms": 9.06,
+            "tta_seq_ms": 18.51,
+            "tta_bat_ms": 19.22
+          },
+          "convnext_tiny": {
+            "sv_ms": 10.19,
+            "tta_seq_ms": 20.15,
+            "tta_bat_ms": 15.18
+          },
+          "vit_b_16_224": {
+            "sv_ms": 260.14
+          }
+        },
+        "run_idx": 2
+      },
+      {
+        "threads": 1,
+        "torch": "2.9.1+cu126",
+        "pid": 24000,
+        "models": {
+          "mobilenet_v3_small": {
+            "sv_ms": 2.08,
+            "tta_seq_ms": 4.16,
+            "tta_bat_ms": 2.43
+          },
+          "efficientnet_b0": {
+            "sv_ms": 4.79,
+            "tta_seq_ms": 9.59,
+            "tta_bat_ms": 6.16
+          },
+          "sketch_resnet": {
+            "sv_ms": 8.57,
+            "tta_seq_ms": 17.47,
+            "tta_bat_ms": 16.52
+          },
+          "resnet18": {
+            "sv_ms": 9.07,
+            "tta_seq_ms": 18.04,
+            "tta_bat_ms": 19.08
+          },
+          "convnext_tiny": {
+            "sv_ms": 10.04,
+            "tta_seq_ms": 20.14,
+            "tta_bat_ms": 15.48
+          },
+          "vit_b_16_224": {
+            "sv_ms": 265.6
+          }
+        },
+        "run_idx": 3
+      },
+      {
+        "threads": 1,
+        "torch": "2.9.1+cu126",
+        "pid": 27844,
+        "models": {
+          "mobilenet_v3_small": {
+            "sv_ms": 2.15,
+            "tta_seq_ms": 4.23,
+            "tta_bat_ms": 2.4
+          },
+          "efficientnet_b0": {
+            "sv_ms": 5.0,
+            "tta_seq_ms": 9.88,
+            "tta_bat_ms": 6.42
+          },
+          "sketch_resnet": {
+            "sv_ms": 8.67,
+            "tta_seq_ms": 18.08,
+            "tta_bat_ms": 16.54
+          },
+          "resnet18": {
+            "sv_ms": 9.26,
+            "tta_seq_ms": 18.36,
+            "tta_bat_ms": 18.99
+          },
+          "convnext_tiny": {
+            "sv_ms": 10.35,
+            "tta_seq_ms": 20.68,
+            "tta_bat_ms": 15.3
+          },
+          "vit_b_16_224": {
+            "sv_ms": 265.35
+          }
+        },
+        "run_idx": 4
+      },
+      {
+        "threads": 1,
+        "torch": "2.9.1+cu126",
+        "pid": 13360,
+        "models": {
+          "mobilenet_v3_small": {
+            "sv_ms": 2.14,
+            "tta_seq_ms": 4.32,
+            "tta_bat_ms": 2.56
+          },
+          "efficientnet_b0": {
+            "sv_ms": 4.84,
+            "tta_seq_ms": 9.89,
+            "tta_bat_ms": 6.45
+          },
+          "sketch_resnet": {
+            "sv_ms": 8.97,
+            "tta_seq_ms": 17.73,
+            "tta_bat_ms": 17.14
+          },
+          "resnet18": {
+            "sv_ms": 9.34,
+            "tta_seq_ms": 18.79,
+            "tta_bat_ms": 19.51
+          },
+          "convnext_tiny": {
+            "sv_ms": 10.0,
+            "tta_seq_ms": 20.0,
+            "tta_bat_ms": 15.17
+          },
+          "vit_b_16_224": {
+            "sv_ms": 264.96
+          }
+        },
+        "run_idx": 5
+      }
+    ]
+  }
+}

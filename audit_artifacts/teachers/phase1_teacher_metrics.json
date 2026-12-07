@@ -1,0 +1,33 @@
+{
+  "clip_model": "ViT-B-16 (openai)",
+  "holdout_sha256_verified": true,
+  "zero_shot": {
+    "quick_test": {
+      "n": 22500,
+      "top1": 20.98,
+      "top3": 32.72,
+      "macro_f1": 20.22
+    },
+    "tu_test": {
+      "n": 1500,
+      "top1": 29.2,
+      "top3": 44.13,
+      "macro_f1": 29.14
+    }
+  },
+  "finetuned_teacher": {
+    "quick_test": {
+      "n": 22500,
+      "top1": 80.73,
+      "top3": 92.48,
+      "macro_f1": 80.69
+    },
+    "tu_test": {
+      "n": 1500,
+      "top1": 79.8,
+      "top3": 92.0,
+      "macro_f1": 79.63
+    }
+  },
+  "train_seconds": 1382.6
+}

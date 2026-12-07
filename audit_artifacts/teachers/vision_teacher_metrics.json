@@ -1,0 +1,42 @@
+{
+  "teacher_model": "torchvision vit_b_16 (IMAGENET1K_V1, pure vision)",
+  "eval_dtype": "fp32",
+  "holdout_sha256_verified": true,
+  "single_view": {
+    "quick_test": {
+      "n": 22500,
+      "correct": 17726,
+      "top1": 78.78,
+      "top3": 91.53,
+      "macro_f1": 78.73,
+      "nll": 0.8441
+    },
+    "tu_test": {
+      "n": 1500,
+      "correct": 477,
+      "top1": 31.8,
+      "top3": 51.67,
+      "macro_f1": 30.93,
+      "nll": 2.8252
+    }
+  },
+  "tta": {
+    "quick_test": {
+      "n": 22500,
+      "correct": 17735,
+      "top1": 78.82,
+      "top3": 91.55,
+      "macro_f1": 78.77,
+      "nll": 0.8429
+    },
+    "tu_test": {
+      "n": 1500,
+      "correct": 485,
+      "top1": 32.33,
+      "top3": 52.47,
+      "macro_f1": 31.58,
+      "nll": 2.7907
+    }
+  },
+  "train_seconds": 2063.0
+}

@@ -1,0 +1,606 @@
+{
+  "system": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "cpu_count_logical": 32,
+    "torch": "2.9.1+cu126",
+    "python": "3.13.14",
+    "open_clip": "4.2.2",
+    "windows_power_plan": "\u7535\u6e90\u65b9\u6848 GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (\u5e73\u8861)",
+    "battery_status": {
+      "BatteryStatus": 2,
+      "EstimatedChargeRemaining": 100
+    },
+    "cpu_detail": {
+      "Name": "Intel(R) Core(TM) i9-14900HX",
+      "MaxClockSpeed": 2200
+    }
+  },
+  "n_independent_processes": 5,
+  "timing_boundaries": {
+    "students_sv": "model(x28) on pre-allocated [1,1,28,28] FP32 tensor (15 warmup + 200 runs)",
+    "students_tta_seq": "0.5*(model(x28).softmax(-1) + model(flip(x28)).softmax(-1))",
+    "students_tta_bat": "model(cat([x28, flip(x28)])).softmax(-1).mean(0, keepdim=True)",
+    "clip_vit_b16_teacher_e2e_sv": "x28 -> (1-x28).repeat(1,3,1,1) -> bilinear 224 -> CLIP RGB norm -> open_clip ViT-B-16 visual -> L2 norm -> 125-class CosinePrototypeHead (5 warmup + 30 runs)",
+    "vision_vit_b16_teacher_e2e_sv": "x28 -> (1-x28).repeat(1,3,1,1) -> bilinear 224 -> ImageNet RGB norm -> torchvision vit_b_16(heads=Identity) -> Linear(768->512, bias=False) -> L2 norm -> 125-class cosine head (5 warmup + 30 runs)",
+    "teachers_tta_bat": "Same e2e forward on cat([x28, flip(x28)]) -> softmax(-1).mean(0, keepdim=True) (3 warmup + 15 runs)"
+  },
+  "summary": {
+    "4_threads": {
+      "sketch_resnet": {
+        "params": 7910941,
+        "sv_ms": {
+          "median": 4.07,
+          "min": 3.9,
+          "max": 4.39,
+          "per_proc": [
+            4.04,
+            3.9,
+            4.07,
+            4.39,
+            4.08
+          ]
+        },
+        "tta_seq_ms": {
+          "median": 8.34,
+          "min": 7.91,
+          "max": 49.18,
+          "per_proc": [
+            49.18,
+            8.34,
+            8.03,
+            8.55,
+            7.91
+          ]
+        },
+        "tta_bat_ms": {
+          "median": 7.49,
+          "min": 7.24,
+          "max": 7.86,
+          "per_proc": [
+            7.49,
+            7.54,
+            7.24,
+            7.86,
+            7.36
+          ]
+        }
+      },
+      "sketchanet_28": {
+        "params": 3192381,
+        "sv_ms": {
+          "median": 1.12,
+          "min": 1.05,
+          "max": 7.14,
+          "per_proc": [
+            7.14,
+            1.12,
+            1.05,
+            1.08,
+            1.12
+          ]
+        },
+        "tta_seq_ms": {
+          "median": 2.32,
+          "min": 2.14,
+          "max": 13.94,
+          "per_proc": [
+            13.94,
+            2.32,
+            2.16,
+            2.14,
+            2.46
+          ]
+        },
+        "tta_bat_ms": {
+          "median": 1.83,
+          "min": 1.8,
+          "max": 12.15,
+          "per_proc": [
+            12.15,
+            1.86,
+            1.8,
+            1.82,
+            1.83
+          ]
+        }
+      },
+      "clip_vit_b16_teacher_e2e": {
+        "params": 86256641,
+        "sv_ms": {
+          "median": 75.6,
+          "min": 73.63,
+          "max": 78.33,
+          "per_proc": [
+            78.33,
+            74.78,
+            76.19,
+            73.63,
+            75.6
+          ]
+        },
+        "tta_bat_ms": {
+          "median": 145.84,
+          "min": 141.2,
+          "max": 149.23,
+          "per_proc": [
+            145.84,
+            149.23,
+            146.28,
+            144.74,
+            141.2
+          ]
+        }
+      },
+      "vision_vit_b16_teacher_e2e": {
+        "params": 86255873,
+        "sv_ms": {
+          "median": 74.25,
+          "min": 73.39,
+          "max": 77.67,
+          "per_proc": [
+            77.67,
+            74.25,
+            76.37,
+            74.14,
+            73.39
+          ]
+        },
+        "tta_bat_ms": {
+          "median": 146.41,
+          "min": 141.35,
+          "max": 155.16,
+          "per_proc": [
+            155.16,
+            146.41,
+            149.26,
+            141.35,
+            143.09
+          ]
+        }
+      }
+    },
+    "1_thread": {
+      "sketch_resnet": {
+        "params": 7910941,
+        "sv_ms": {
+          "median": 8.84,
+          "min": 8.64,
+          "max": 8.91,
+          "per_proc": [
+            8.91,
+            8.64,
+            8.68,
+            8.84,
+            8.86
+          ]
+        },
+        "tta_seq_ms": {
+          "median": 17.56,
+          "min": 17.01,
+          "max": 17.81,
+          "per_proc": [
+            17.41,
+            17.01,
+            17.81,
+            17.79,
+            17.56
+          ]
+        },
+        "tta_bat_ms": {
+          "median": 16.86,
+          "min": 16.29,
+          "max": 17.03,
+          "per_proc": [
+            16.86,
+            16.29,
+            16.69,
+            17.03,
+            16.86
+          ]
+        }
+      },
+      "sketchanet_28": {
+        "params": 3192381,
+        "sv_ms": {
+          "median": 2.75,
+          "min": 2.69,
+          "max": 2.85,
+          "per_proc": [
+            2.75,
+            2.7,
+            2.77,
+            2.69,
+            2.85
+          ]
+        },
+        "tta_seq_ms": {
+          "median": 5.62,
+          "min": 5.46,
+          "max": 5.66,
+          "per_proc": [
+            5.55,
+            5.46,
+            5.66,
+            5.62,
+            5.64
+          ]
+        },
+        "tta_bat_ms": {
+          "median": 5.04,
+          "min": 5.02,
+          "max": 5.19,
+          "per_proc": [
+            5.04,
+            5.02,
+            5.04,
+            5.19,
+            5.17
+          ]
+        }
+      },
+      "clip_vit_b16_teacher_e2e": {
+        "params": 86256641,
+        "sv_ms": {
+          "median": 260.84,
+          "min": 258.17,
+          "max": 263.6,
+          "per_proc": [
+            263.6,
+            258.17,
+            260.84,
+            261.52,
+            258.84
+          ]
+        },
+        "tta_bat_ms": {
+          "median": 527.03,
+          "min": 521.22,
+          "max": 530.18,
+          "per_proc": [
+            521.22,
+            522.61,
+            529.9,
+            530.18,
+            527.03
+          ]
+        }
+      },
+      "vision_vit_b16_teacher_e2e": {
+        "params": 86255873,
+        "sv_ms": {
+          "median": 263.82,
+          "min": 260.99,
+          "max": 266.94,
+          "per_proc": [
+            260.99,
+            263.82,
+            266.94,
+            265.19,
+            263.11
+          ]
+        },
+        "tta_bat_ms": {
+          "median": 544.53,
+          "min": 538.41,
+          "max": 545.5,
+          "per_proc": [
+            538.41,
+            545.48,
+            544.53,
+            545.5,
+            544.31
+          ]
+        }
+      }
+    }
+  },
+  "paired_ratios": {
+    "4_threads": {
+      "clip_e2e_sv_over_sketch_resnet_sv": 18.57,
+      "vision_e2e_sv_over_sketch_resnet_sv": 18.24,
+      "clip_e2e_tta_over_sketch_resnet_tta": 19.47
+    },
+    "1_thread": {
+      "clip_e2e_sv_over_sketch_resnet_sv": 29.51,
+      "vision_e2e_sv_over_sketch_resnet_sv": 29.84,
+      "clip_e2e_tta_over_sketch_resnet_tta": 31.26
+    }
+  },
+  "raw_runs": {
+    "4_threads": [
+      {
+        "threads": 4,
+        "pid": 30648,
+        "torch": "2.9.1+cu126",
+        "models": {
+          "sketch_resnet": {
+            "params": 7910941,
+            "sv_ms": 4.04,
+            "tta_seq_ms": 49.18,
+            "tta_bat_ms": 7.49
+          },
+          "sketchanet_28": {
+            "params": 3192381,
+            "sv_ms": 7.14,
+            "tta_seq_ms": 13.94,
+            "tta_bat_ms": 12.15
+          },
+          "clip_vit_b16_teacher_e2e": {
+            "params": 86256641,
+            "sv_ms": 78.33,
+            "tta_bat_ms": 145.84
+          },
+          "vision_vit_b16_teacher_e2e": {
+            "params": 86255873,
+            "sv_ms": 77.67,
+            "tta_bat_ms": 155.16
+          }
+        }
+      },
+      {
+        "threads": 4,
+        "pid": 4596,
+        "torch": "2.9.1+cu126",
+        "models": {
+          "sketch_resnet": {
+            "params": 7910941,
+            "sv_ms": 3.9,
+            "tta_seq_ms": 8.34,
+            "tta_bat_ms": 7.54
+          },
+          "sketchanet_28": {
+            "params": 3192381,
+            "sv_ms": 1.12,
+            "tta_seq_ms": 2.32,
+            "tta_bat_ms": 1.86
+          },
+          "clip_vit_b16_teacher_e2e": {
+            "params": 86256641,
+            "sv_ms": 74.78,
+            "tta_bat_ms": 149.23
+          },
+          "vision_vit_b16_teacher_e2e": {
+            "params": 86255873,
+            "sv_ms": 74.25,
+            "tta_bat_ms": 146.41
+          }
+        }
+      },
+      {
+        "threads": 4,
+        "pid": 18868,
+        "torch": "2.9.1+cu126",
+        "models": {
+          "sketch_resnet": {
+            "params": 7910941,
+            "sv_ms": 4.07,
+            "tta_seq_ms": 8.03,
+            "tta_bat_ms": 7.24
+          },
+          "sketchanet_28": {
+            "params": 3192381,
+            "sv_ms": 1.05,
+            "tta_seq_ms": 2.16,
+            "tta_bat_ms": 1.8
+          },
+          "clip_vit_b16_teacher_e2e": {
+            "params": 86256641,
+            "sv_ms": 76.19,
+            "tta_bat_ms": 146.28
+          },
+          "vision_vit_b16_teacher_e2e": {
+            "params": 86255873,
+            "sv_ms": 76.37,
+            "tta_bat_ms": 149.26
+          }
+        }
+      },
+      {
+        "threads": 4,
+        "pid": 27900,
+        "torch": "2.9.1+cu126",
+        "models": {
+          "sketch_resnet": {
+            "params": 7910941,
+            "sv_ms": 4.39,
+            "tta_seq_ms": 8.55,
+            "tta_bat_ms": 7.86
+          },
+          "sketchanet_28": {
+            "params": 3192381,
+            "sv_ms": 1.08,
+            "tta_seq_ms": 2.14,
+            "tta_bat_ms": 1.82
+          },
+          "clip_vit_b16_teacher_e2e": {
+            "params": 86256641,
+            "sv_ms": 73.63,
+            "tta_bat_ms": 144.74
+          },
+          "vision_vit_b16_teacher_e2e": {
+            "params": 86255873,
+            "sv_ms": 74.14,
+            "tta_bat_ms": 141.35
+          }
+        }
+      },
+      {
+        "threads": 4,
+        "pid": 25272,
+        "torch": "2.9.1+cu126",
+        "models": {
+          "sketch_resnet": {
+            "params": 7910941,
+            "sv_ms": 4.08,
+            "tta_seq_ms": 7.91,
+            "tta_bat_ms": 7.36
+          },
+          "sketchanet_28": {
+            "params": 3192381,
+            "sv_ms": 1.12,
+            "tta_seq_ms": 2.46,
+            "tta_bat_ms": 1.83
+          },
+          "clip_vit_b16_teacher_e2e": {
+            "params": 86256641,
+            "sv_ms": 75.6,
+            "tta_bat_ms": 141.2
+          },
+          "vision_vit_b16_teacher_e2e": {
+            "params": 86255873,
+            "sv_ms": 73.39,
+            "tta_bat_ms": 143.09
+          }
+        }
+      }
+    ],
+    "1_thread": [
+      {
+        "threads": 1,
+        "pid": 27304,
+        "torch": "2.9.1+cu126",
+        "models": {
+          "sketch_resnet": {
+            "params": 7910941,
+            "sv_ms": 8.91,
+            "tta_seq_ms": 17.41,
+            "tta_bat_ms": 16.86
+          },
+          "sketchanet_28": {
+            "params": 3192381,
+            "sv_ms": 2.75,
+            "tta_seq_ms": 5.55,
+            "tta_bat_ms": 5.04
+          },
+          "clip_vit_b16_teacher_e2e": {
+            "params": 86256641,
+            "sv_ms": 263.6,
+            "tta_bat_ms": 521.22
+          },
+          "vision_vit_b16_teacher_e2e": {
+            "params": 86255873,
+            "sv_ms": 260.99,
+            "tta_bat_ms": 538.41
+          }
+        }
+      },
+      {
+        "threads": 1,
+        "pid": 7856,
+        "torch": "2.9.1+cu126",
+        "models": {
+          "sketch_resnet": {
+            "params": 7910941,
+            "sv_ms": 8.64,
+            "tta_seq_ms": 17.01,
+            "tta_bat_ms": 16.29
+          },
+          "sketchanet_28": {
+            "params": 3192381,
+            "sv_ms": 2.7,
+            "tta_seq_ms": 5.46,
+            "tta_bat_ms": 5.02
+          },
+          "clip_vit_b16_teacher_e2e": {
+            "params": 86256641,
+            "sv_ms": 258.17,
+            "tta_bat_ms": 522.61
+          },
+          "vision_vit_b16_teacher_e2e": {
+            "params": 86255873,
+            "sv_ms": 263.82,
+            "tta_bat_ms": 545.48
+          }
+        }
+      },
+      {
+        "threads": 1,
+        "pid": 26812,
+        "torch": "2.9.1+cu126",
+        "models": {
+          "sketch_resnet": {
+            "params": 7910941,
+            "sv_ms": 8.68,
+            "tta_seq_ms": 17.81,
+            "tta_bat_ms": 16.69
+          },
+          "sketchanet_28": {
+            "params": 3192381,
+            "sv_ms": 2.77,
+            "tta_seq_ms": 5.66,
+            "tta_bat_ms": 5.04
+          },
+          "clip_vit_b16_teacher_e2e": {
+            "params": 86256641,
+            "sv_ms": 260.84,
+            "tta_bat_ms": 529.9
+          },
+          "vision_vit_b16_teacher_e2e": {
+            "params": 86255873,
+            "sv_ms": 266.94,
+            "tta_bat_ms": 544.53
+          }
+        }
+      },
+      {
+        "threads": 1,
+        "pid": 29932,
+        "torch": "2.9.1+cu126",
+        "models": {
+          "sketch_resnet": {
+            "params": 7910941,
+            "sv_ms": 8.84,
+            "tta_seq_ms": 17.79,
+            "tta_bat_ms": 17.03
+          },
+          "sketchanet_28": {
+            "params": 3192381,
+            "sv_ms": 2.69,
+            "tta_seq_ms": 5.62,
+            "tta_bat_ms": 5.19
+          },
+          "clip_vit_b16_teacher_e2e": {
+            "params": 86256641,
+            "sv_ms": 261.52,
+            "tta_bat_ms": 530.18
+          },
+          "vision_vit_b16_teacher_e2e": {
+            "params": 86255873,
+            "sv_ms": 265.19,
+            "tta_bat_ms": 545.5
+          }
+        }
+      },
+      {
+        "threads": 1,
+        "pid": 21192,
+        "torch": "2.9.1+cu126",
+        "models": {
+          "sketch_resnet": {
+            "params": 7910941,
+            "sv_ms": 8.86,
+            "tta_seq_ms": 17.56,
+            "tta_bat_ms": 16.86
+          },
+          "sketchanet_28": {
+            "params": 3192381,
+            "sv_ms": 2.85,
+            "tta_seq_ms": 5.64,
+            "tta_bat_ms": 5.17
+          },
+          "clip_vit_b16_teacher_e2e": {
+            "params": 86256641,
+            "sv_ms": 258.84,
+            "tta_bat_ms": 527.03
+          },
+          "vision_vit_b16_teacher_e2e": {
+            "params": 86255873,
+            "sv_ms": 263.11,
+            "tta_bat_ms": 544.31
+          }
+        }
+      }
+    ]
+  }
+}

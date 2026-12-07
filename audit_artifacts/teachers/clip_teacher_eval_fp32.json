@@ -1,0 +1,42 @@
+{
+  "clip_model": "ViT-B-16 (openai)",
+  "eval_dtype": "fp32",
+  "holdout_sha256_verified": true,
+  "single_view": {
+    "quick_test": {
+      "n": 22500,
+      "correct": 18166,
+      "top1": 80.74,
+      "top3": 92.5,
+      "macro_f1": 80.7,
+      "nll": 0.7572
+    },
+    "tu_test": {
+      "n": 1500,
+      "correct": 1203,
+      "top1": 80.2,
+      "top3": 91.87,
+      "macro_f1": 80.01,
+      "nll": 0.7843
+    }
+  },
+  "tta": {
+    "quick_test": {
+      "n": 22500,
+      "correct": 18268,
+      "top1": 81.19,
+      "top3": 92.73,
+      "macro_f1": 81.14,
+      "nll": 0.7412
+    },
+    "tu_test": {
+      "n": 1500,
+      "correct": 1218,
+      "top1": 81.2,
+      "top3": 92.27,
+      "macro_f1": 81.04,
+      "nll": 0.7569
+    }
+  },
+  "eval_seconds": 850.2
+}

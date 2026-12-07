@@ -1,0 +1,46 @@
+{
+  "at_converged_E3_tau0.07": {
+    "n_batches": 40,
+    "tau": 0.07,
+    "grad_cos_mean": 0.0543,
+    "grad_cos_std": 0.0339,
+    "grad_cos_median": 0.0565,
+    "grad_cos_min": -0.0092,
+    "grad_cos_max": 0.1322,
+    "neg_fraction_pct": 7.5,
+    "tpa_to_feat_norm_ratio_mean": 5.29
+  },
+  "at_converged_E4_tau0.07": {
+    "n_batches": 40,
+    "tau": 0.07,
+    "grad_cos_mean": -0.6754,
+    "grad_cos_std": 0.024,
+    "grad_cos_median": -0.679,
+    "grad_cos_min": -0.7159,
+    "grad_cos_max": -0.6263,
+    "neg_fraction_pct": 100.0,
+    "tpa_to_feat_norm_ratio_mean": 1.163
+  },
+  "at_converged_E4_tau0.20": {
+    "n_batches": 40,
+    "tau": 0.2,
+    "grad_cos_mean": -0.8005,
+    "grad_cos_std": 0.0131,
+    "grad_cos_median": -0.8002,
+    "grad_cos_min": -0.8273,
+    "grad_cos_max": -0.7657,
+    "neg_fraction_pct": 100.0,
+    "tpa_to_feat_norm_ratio_mean": 0.852
+  },
+  "at_early_step50_tau0.07": {
+    "n_batches": 40,
+    "tau": 0.07,
+    "grad_cos_mean": -0.154,
+    "grad_cos_std": 0.0421,
+    "grad_cos_median": -0.1485,
+    "grad_cos_min": -0.2757,
+    "grad_cos_max": -0.0761,
+    "neg_fraction_pct": 100.0,
+    "tpa_to_feat_norm_ratio_mean": 1.031
+  }
+}
