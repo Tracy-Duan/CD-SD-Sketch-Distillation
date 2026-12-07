@@ -4,7 +4,9 @@
     "num_total_controlled_evaluations": 32,
     "fp32_deterministic_count": "29 students + 2 fine-tuned teachers (CLIP Zero-Shot retains Phase 1 bf16)",
     "paired_test": "exact_two_sided_binomial_mcnemar_uncorrected",
-    "rounding_policy": "unrounded_correct_over_n_last_step_rounding"
+    "rounding_policy": "unrounded_correct_over_n_last_step_rounding",
+    "num_archived_mcnemar_pairs": 33,
+    "num_archived_mcnemar_tests": 132
   },
   "holdout_sha256_verified": true,
   "holdout_sha256": {
@@ -2653,6 +2655,158 @@
         "net_gain": 733,
         "delta_pp_unrounded": 48.87,
         "p_exact_binomial": 2.2466e-182
+      }
+    },
+    "s6302_E4_vs_E3": {
+      "sv_qd": {
+        "corr_a": 18637,
+        "corr_b": 18510,
+        "b_wins_n01": 593,
+        "a_wins_n10": 720,
+        "net_gain": -127,
+        "delta_pp_unrounded": -0.56,
+        "p_exact_binomial": 0.0005
+      },
+      "sv_tu": {
+        "corr_a": 1210,
+        "corr_b": 1195,
+        "b_wins_n01": 58,
+        "a_wins_n10": 73,
+        "net_gain": -15,
+        "delta_pp_unrounded": -1.0,
+        "p_exact_binomial": 0.2211
+      },
+      "tta_qd": {
+        "corr_a": 18685,
+        "corr_b": 18601,
+        "b_wins_n01": 539,
+        "a_wins_n10": 623,
+        "net_gain": -84,
+        "delta_pp_unrounded": -0.37,
+        "p_exact_binomial": 0.0149
+      },
+      "tta_tu": {
+        "corr_a": 1226,
+        "corr_b": 1198,
+        "b_wins_n01": 48,
+        "a_wins_n10": 76,
+        "net_gain": -28,
+        "delta_pp_unrounded": -1.87,
+        "p_exact_binomial": 0.015
+      }
+    },
+    "s6302_FS5_E3_vs_E1": {
+      "sv_qd": {
+        "corr_a": 18296,
+        "corr_b": 18533,
+        "b_wins_n01": 903,
+        "a_wins_n10": 666,
+        "net_gain": 237,
+        "delta_pp_unrounded": 1.05,
+        "p_exact_binomial": 2.387e-09
+      },
+      "sv_tu": {
+        "corr_a": 995,
+        "corr_b": 1060,
+        "b_wins_n01": 134,
+        "a_wins_n10": 69,
+        "net_gain": 65,
+        "delta_pp_unrounded": 4.33,
+        "p_exact_binomial": 5.937e-06
+      },
+      "tta_qd": {
+        "corr_a": 18442,
+        "corr_b": 18631,
+        "b_wins_n01": 794,
+        "a_wins_n10": 605,
+        "net_gain": 189,
+        "delta_pp_unrounded": 0.84,
+        "p_exact_binomial": 4.8131e-07
+      },
+      "tta_tu": {
+        "corr_a": 1003,
+        "corr_b": 1071,
+        "b_wins_n01": 131,
+        "a_wins_n10": 63,
+        "net_gain": 68,
+        "delta_pp_unrounded": 4.53,
+        "p_exact_binomial": 1.1848e-06
+      }
+    },
+    "s6302_FS10_E3_vs_E1": {
+      "sv_qd": {
+        "corr_a": 18279,
+        "corr_b": 18534,
+        "b_wins_n01": 949,
+        "a_wins_n10": 694,
+        "net_gain": 255,
+        "delta_pp_unrounded": 1.13,
+        "p_exact_binomial": 3.4159e-10
+      },
+      "sv_tu": {
+        "corr_a": 1076,
+        "corr_b": 1119,
+        "b_wins_n01": 112,
+        "a_wins_n10": 69,
+        "net_gain": 43,
+        "delta_pp_unrounded": 2.87,
+        "p_exact_binomial": 0.0017
+      },
+      "tta_qd": {
+        "corr_a": 18383,
+        "corr_b": 18598,
+        "b_wins_n01": 867,
+        "a_wins_n10": 652,
+        "net_gain": 215,
+        "delta_pp_unrounded": 0.96,
+        "p_exact_binomial": 3.8058e-08
+      },
+      "tta_tu": {
+        "corr_a": 1097,
+        "corr_b": 1128,
+        "b_wins_n01": 101,
+        "a_wins_n10": 70,
+        "net_gain": 31,
+        "delta_pp_unrounded": 2.07,
+        "p_exact_binomial": 0.0215
+      }
+    },
+    "s6302_FS20_E3_vs_E1": {
+      "sv_qd": {
+        "corr_a": 18361,
+        "corr_b": 18505,
+        "b_wins_n01": 845,
+        "a_wins_n10": 701,
+        "net_gain": 144,
+        "delta_pp_unrounded": 0.64,
+        "p_exact_binomial": 0.0003
+      },
+      "sv_tu": {
+        "corr_a": 1124,
+        "corr_b": 1161,
+        "b_wins_n01": 95,
+        "a_wins_n10": 58,
+        "net_gain": 37,
+        "delta_pp_unrounded": 2.47,
+        "p_exact_binomial": 0.0035
+      },
+      "tta_qd": {
+        "corr_a": 18440,
+        "corr_b": 18606,
+        "b_wins_n01": 796,
+        "a_wins_n10": 630,
+        "net_gain": 166,
+        "delta_pp_unrounded": 0.74,
+        "p_exact_binomial": 1.2195e-05
+      },
+      "tta_tu": {
+        "corr_a": 1128,
+        "corr_b": 1164,
+        "b_wins_n01": 88,
+        "a_wins_n10": 52,
+        "net_gain": 36,
+        "delta_pp_unrounded": 2.4,
+        "p_exact_binomial": 0.003
       }
     }
   },

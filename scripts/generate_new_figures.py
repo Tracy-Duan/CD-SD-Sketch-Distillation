@@ -21,6 +21,7 @@ ORIG_ROOT = Path(os.environ.get('DOODLE_ROOT', Path(__file__).resolve().parent.p
 SCI_ROOT = Path(os.environ.get('CDSD_ROOT', Path(__file__).resolve().parent.parent))
 FIG_DIR = SCI_ROOT / 'figures'
 FIG_DIR.mkdir(parents=True, exist_ok=True)
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(ORIG_ROOT))
 
 from train import CATS, splits
@@ -77,52 +78,52 @@ def make_fig0_framework():
 
     # Outer stage background panels
     # Stage 1 panel (top)
-    p1 = FancyBboxPatch((0.012, 0.565), 0.976, 0.405, boxstyle='round,pad=0.008,rounding_size=0.018',
+    p1 = FancyBboxPatch((0.012, 0.575), 0.976, 0.395, boxstyle='round,pad=0.008,rounding_size=0.018',
                         facecolor='#F0F6FC', edgecolor='#93C5FD', linewidth=1.2, zorder=1)
     ax.add_patch(p1)
-    ax.text(0.025, 0.945, 'Stage 1: Offline High-Resolution CLIP Teacher Adaptation & Caching (Cloud GPU, Once)',
-            fontsize=9.6, fontweight='bold', color='#1E3A8A', va='center', zorder=2)
+    ax.text(0.025, 0.948, 'Stage 1: Offline 224×224 (Upsampled) CLIP Teacher Adaptation & Caching (Cloud GPU, Once)',
+            fontsize=9.4, fontweight='bold', color='#1E3A8A', va='center', zorder=2)
 
     # Stage 2 panel (bottom left + center)
-    p2 = FancyBboxPatch((0.012, 0.03), 0.725, 0.495, boxstyle='round,pad=0.008,rounding_size=0.018',
+    p2 = FancyBboxPatch((0.012, 0.03), 0.725, 0.490, boxstyle='round,pad=0.008,rounding_size=0.018',
                         facecolor='#F0FDF4', edgecolor='#86EFAC', linewidth=1.2, zorder=1)
     ax.add_patch(p2)
-    ax.text(0.132, 0.502, 'Stage 2: Local 28×28 Student Training with CD-SD (Zero Cloud Dependency)',
-            fontsize=9.5, fontweight='bold', color='#14532D', va='center', zorder=2)
+    ax.text(0.025, 0.496, 'Stage 2: Local 28×28 Student Training with CD-SD (Offline Cache)',
+            fontsize=9.3, fontweight='bold', color='#14532D', va='center', zorder=2)
 
     # Stage 3 panel (bottom right: Deployment)
-    p3 = FancyBboxPatch((0.752, 0.03), 0.236, 0.495, boxstyle='round,pad=0.008,rounding_size=0.018',
+    p3 = FancyBboxPatch((0.752, 0.03), 0.236, 0.490, boxstyle='round,pad=0.008,rounding_size=0.018',
                         facecolor='#FFFBEB', edgecolor='#FCD34D', linewidth=1.2, zorder=1)
     ax.add_patch(p3)
-    ax.text(0.870, 0.502, 'Edge CPU Deployment', fontsize=9.6, fontweight='bold',
+    ax.text(0.870, 0.496, 'Interactive CPU Inference', fontsize=9.4, fontweight='bold',
             color='#92400E', ha='center', va='center', zorder=2)
 
     # --- Stage 1 nodes ---
-    draw_box(ax, 0.028, 0.65, 0.145, 0.22, '28×28 Sketch x',
+    draw_box(ax, 0.028, 0.655, 0.145, 0.22, '28×28 Sketch x',
              'Unaugmented raster\n105k QD + 7k TU\n(125 shared classes)',
              fc='#FFFFFF', ec='#2563EB')
-    draw_box(ax, 0.208, 0.65, 0.155, 0.22, 'Cross-Res Preproc',
+    draw_box(ax, 0.208, 0.655, 0.155, 0.22, 'Cross-Res Preproc',
              'Invert polarity (1 − x)\nBilinear 224×224 RGB\n(64× spatial pixels)',
              fc='#FFFFFF', ec='#2563EB')
-    draw_box(ax, 0.400, 0.65, 0.215, 0.22, 'Adapted CLIP ViT-B/16',
+    draw_box(ax, 0.400, 0.655, 0.215, 0.22, 'Adapted CLIP ViT-B/16',
              'Frozen blocks 0–7 & text enc.\nUnfrozen blocks 8–11 + proj\nCosine prototype head (4 ep)',
              fc='#DBEAFE', ec='#1D4ED8', lw=1.6)
-    draw_box(ax, 0.655, 0.775, 0.145, 0.125, 'Cached Soft Logits',
+    draw_box(ax, 0.655, 0.780, 0.145, 0.125, 'Cached Soft Logits',
              'z_t ∈ R^125 (fp16)\nUnaugmented pass',
              fc='#FFFFFF', ec='#1E40AF', fontsize=8.0)
-    draw_box(ax, 0.655, 0.610, 0.145, 0.125, 'Cached Visual Feats',
+    draw_box(ax, 0.655, 0.615, 0.145, 0.125, 'Cached Visual Feats',
              'v_t ∈ S^511 (fp16)\nUnit L2-normalized',
              fc='#FFFFFF', ec='#1E40AF', fontsize=8.0)
-    draw_box(ax, 0.830, 0.65, 0.140, 0.22, 'Offline Disk Cache',
-             '136.0 MB total\nReused across all\nseeds & backbones',
+    draw_box(ax, 0.830, 0.655, 0.140, 0.22, 'Offline Disk Cache',
+             '136.1 MiB (142.7 MB)\nReused across all\nseeds & backbones',
              fc='#EFF6FF', ec='#1E3A8A', ls='--')
 
-    draw_arrow(ax, 0.173, 0.76, 0.208, 0.76, '#1D4ED8')
-    draw_arrow(ax, 0.363, 0.76, 0.400, 0.76, '#1D4ED8')
-    draw_arrow(ax, 0.615, 0.79, 0.655, 0.835, '#1D4ED8')
-    draw_arrow(ax, 0.615, 0.73, 0.655, 0.675, '#1D4ED8')
-    draw_arrow(ax, 0.800, 0.835, 0.830, 0.79, '#1E40AF', ls='--')
-    draw_arrow(ax, 0.800, 0.675, 0.830, 0.73, '#1E40AF', ls='--')
+    draw_arrow(ax, 0.173, 0.765, 0.208, 0.765, '#1D4ED8')
+    draw_arrow(ax, 0.363, 0.765, 0.400, 0.765, '#1D4ED8')
+    draw_arrow(ax, 0.615, 0.795, 0.655, 0.840, '#1D4ED8')
+    draw_arrow(ax, 0.615, 0.735, 0.655, 0.680, '#1D4ED8')
+    draw_arrow(ax, 0.800, 0.840, 0.830, 0.795, '#1E40AF', ls='--')
+    draw_arrow(ax, 0.800, 0.680, 0.830, 0.735, '#1E40AF', ls='--')
 
     # --- Stage 2 nodes ---
     draw_box(ax, 0.028, 0.18, 0.145, 0.23, 'GPU Sketch Aug A(x)',
@@ -131,59 +132,59 @@ def make_fig0_framework():
     draw_box(ax, 0.208, 0.18, 0.170, 0.23, '28×28 CNN Student',
              'SketchResNet (7.91M)\nor ResNet-18 / EffNet-B0\n/ Sketch-a-Net  →  h_s',
              fc='#DCFCE7', ec='#15803D', lw=1.6)
-    draw_box(ax, 0.422, 0.315, 0.135, 0.135, 'Linear Classifier',
-             'z_s = W_cls h_s\n(125 logits)',
+    draw_box(ax, 0.422, 0.310, 0.135, 0.135, 'Linear Classifier',
+             'z_s = W_cls h_s + b\n(125 logits)',
              fc='#FFFFFF', ec='#15803D', fontsize=8.0)
-    draw_box(ax, 0.422, 0.085, 0.135, 0.175, 'Projector g_ψ',
-             '2-layer MLP + BN + SiLU\nv_s = g_ψ(h_s)/‖g_ψ‖\n[Training-Only!]',
-             fc='#FEF2F2', ec='#DC2626', lw=1.5, ls='--', title_color='#991B1B', body_color='#7F1D1D', fontsize=7.8)
-    draw_box(ax, 0.590, 0.305, 0.132, 0.155, 'CE + Logit KD',
+    draw_box(ax, 0.422, 0.080, 0.135, 0.175, 'Projector g_ψ',
+             '2-layer MLP (R^d→R^512)\nv_s = g_ψ(h_s)/‖g_ψ‖₂\n[Training-Only!]',
+             fc='#FEF2F2', ec='#DC2626', lw=1.5, ls='--', title_color='#991B1B', body_color='#7F1D1D', fontsize=7.6)
+    draw_box(ax, 0.590, 0.300, 0.132, 0.155, 'CE + Logit KD',
              'L_CE (ε=0.05)\n+ λ_KL T² D_KL(z_t‖z_s)\n(λ_KL=1, T=3)',
              fc='#FFFFFF', ec='#0F766E', fontsize=7.8)
-    draw_box(ax, 0.590, 0.095, 0.132, 0.155, 'Cosine Feat KD',
+    draw_box(ax, 0.590, 0.090, 0.132, 0.155, 'Cosine Feat KD',
              'λ_feat (1 − v_sᵀ v_t)\n(λ_feat=2.0)\n[No frozen text TPA*]',
              fc='#FFFFFF', ec='#0F766E', fontsize=7.8)
 
-    draw_arrow(ax, 0.100, 0.65, 0.100, 0.41, '#475569', ls=':', label='same x', lx=0.058, ly=0.542)
+    draw_arrow(ax, 0.100, 0.655, 0.100, 0.41, '#475569', ls=':', label='same x', lx=0.058, ly=0.548)
     draw_arrow(ax, 0.173, 0.295, 0.208, 0.295, '#15803D')
-    draw_arrow(ax, 0.378, 0.33, 0.422, 0.38, '#15803D', label='h_s', lx=0.398, ly=0.378)
-    draw_arrow(ax, 0.378, 0.25, 0.422, 0.175, '#DC2626', ls='--')
-    draw_arrow(ax, 0.557, 0.382, 0.590, 0.382, '#0F766E')
-    draw_arrow(ax, 0.557, 0.172, 0.590, 0.172, '#0F766E')
+    draw_arrow(ax, 0.378, 0.33, 0.422, 0.375, '#15803D', label='h_s', lx=0.398, ly=0.375)
+    draw_arrow(ax, 0.378, 0.25, 0.422, 0.170, '#DC2626', ls='--')
+    draw_arrow(ax, 0.557, 0.377, 0.590, 0.377, '#0F766E')
+    draw_arrow(ax, 0.557, 0.167, 0.590, 0.167, '#0F766E')
 
-    # Clean orthogonal-style supervision routing from Stage 1 cache to Stage 2 losses (zero text overlap!)
-    # z_t: from bottom-right of Cached Soft Logits -> down gap x=0.735 -> left into top of CE + Logit KD
-    ax.plot([0.745, 0.812, 0.812, 0.656, 0.656], [0.775, 0.775, 0.545, 0.545, 0.465],
+    # Clean orthogonal routing in the white corridor y=0.542-0.556 (zero overlap with Stage 2 title!)
+    # z_t: from right side of Cached Soft Logits -> down gap x=0.812 -> corridor y=0.554 -> into CE + Logit KD
+    ax.plot([0.745, 0.812, 0.812, 0.656, 0.656], [0.780, 0.780, 0.554, 0.554, 0.460],
             color='#1E40AF', lw=1.35, ls='--', zorder=5)
-    draw_arrow(ax, 0.656, 0.485, 0.656, 0.460, '#1E40AF', ls='--')
-    ax.text(0.755, 0.545, 'cached z_t', ha='center', va='center', fontsize=7.5, fontweight='bold',
+    draw_arrow(ax, 0.656, 0.480, 0.656, 0.455, '#1E40AF', ls='--')
+    ax.text(0.755, 0.554, 'cached z_t', ha='center', va='center', fontsize=7.5, fontweight='bold',
             color='#1E40AF', bbox=dict(boxstyle='round,pad=0.14', fc='white', ec='#BFDBFE', lw=0.7), zorder=6)
 
-    # v_t: from bottom of Cached Visual Feats -> down gap x=0.573 between Projector and Loss -> right into Cosine Feat KD
-    ax.plot([0.710, 0.710, 0.573, 0.573], [0.610, 0.538, 0.538, 0.210],
+    # v_t: from bottom of Cached Visual Feats -> corridor y=0.540 -> down gap x=0.573 -> right into Cosine Feat KD
+    ax.plot([0.710, 0.710, 0.573, 0.573], [0.615, 0.540, 0.540, 0.205],
             color='#0F766E', lw=1.35, ls='--', zorder=5)
-    draw_arrow(ax, 0.573, 0.210, 0.590, 0.210, '#0F766E', ls='--')
-    ax.text(0.625, 0.538, 'cached v_t', ha='center', va='center', fontsize=7.5, fontweight='bold',
+    draw_arrow(ax, 0.573, 0.205, 0.590, 0.205, '#0F766E', ls='--')
+    ax.text(0.625, 0.540, 'cached v_t', ha='center', va='center', fontsize=7.5, fontweight='bold',
             color='#0F766E', bbox=dict(boxstyle='round,pad=0.14', fc='white', ec='#99F6E4', lw=0.7), zorder=6)
 
     # --- Stage 3 Deployment ---
-    draw_box(ax, 0.772, 0.325, 0.196, 0.125, 'Discard Projector g_ψ',
+    draw_box(ax, 0.772, 0.320, 0.196, 0.125, 'Discard Projector g_ψ',
              'Zero extra params, MACs,\nor latency at inference',
              fc='#FEF3C7', ec='#D97706', title_color='#92400E', fontsize=7.8)
-    draw_box(ax, 0.772, 0.165, 0.196, 0.125, '28×28 CNN Only',
+    draw_box(ax, 0.772, 0.160, 0.196, 0.125, '28×28 CNN Only',
              'SketchResNet: 7.91M params\n401.17M MACs (43.8× fewer)',
              fc='#FFFFFF', ec='#B45309', title_color='#78350F', fontsize=7.8)
-    draw_box(ax, 0.772, 0.050, 0.196, 0.085, '4.07 ms CPU (SV)',
-             '18.6× faster end-to-end vs. CLIP',
-             fc='#FEF9C3', ec='#A16207', title_color='#713F12', fontsize=7.8)
+    draw_box(ax, 0.772, 0.048, 0.196, 0.085, '4.07 ms CPU (SV)',
+             '18.6× faster forward arch. vs. CLIP',
+             fc='#FEF9C3', ec='#A16207', title_color='#713F12', fontsize=7.5)
 
-    draw_arrow(ax, 0.722, 0.385, 0.772, 0.385, '#B45309', lw=1.6)
-    draw_arrow(ax, 0.870, 0.325, 0.870, 0.290, '#B45309')
-    draw_arrow(ax, 0.870, 0.165, 0.870, 0.135, '#B45309')
+    draw_arrow(ax, 0.722, 0.380, 0.772, 0.380, '#B45309', lw=1.6)
+    draw_arrow(ax, 0.870, 0.320, 0.870, 0.285, '#B45309')
+    draw_arrow(ax, 0.870, 0.160, 0.870, 0.133, '#B45309')
 
     ax.text(0.015, 0.006,
-            '*Omitting frozen zero-shot text-prototype InfoNCE (E4) avoids opposing projector gradients (40/40 batches negative, mean cos = −0.675).',
-            fontsize=7.6, style='italic', color='#64748B')
+            '*Adding frozen zero-shot text-prototype cross-entropy (E4) co-occurs with negative projector gradients (40/40 batches at E4, mean cos = −0.675).',
+            fontsize=7.5, style='italic', color='#64748B')
 
     fig.tight_layout(pad=0.3)
     for ext in ('png', 'pdf'):
@@ -256,7 +257,7 @@ def make_fig5_qualitative():
     row_titles = [
         '(a) TU-Berlin Locked Test: E1 Wrong → E3 (CD-SD) Corrected (Top-6 Gain Classes, First Fixed Sample)',
         '(b) Quick, Draw! Locked Test: E1 Wrong → E3 (CD-SD) Corrected (Top-6 Gain Classes, First Fixed Sample)',
-        '(c) Honest Regression Cases (E1 Correct → E3 Wrong): Left 3 = TU-Berlin, Right 3 = Quick, Draw! (First 3 Distinct Classes)',
+        '(c) Regression Cases (E1 Correct → E3 Wrong): Left 3 = TU-Berlin, Right 3 = Quick, Draw! (First 3 Distinct Classes)',
     ]
 
     records = {'rule': {
@@ -266,8 +267,10 @@ def make_fig5_qualitative():
     }, 'samples': []}
 
     def plot_cell(ax, img, gt_idx, p1_idx, p3_idx, dom, sid, is_reg=False):
-        # Display white-background black-ink for crisp print readability
-        ax.imshow(1.0 - img, cmap='gray', vmin=0.0, vmax=1.0, interpolation='nearest')
+        # Display-only contrast normalization for crisp print legibility (TU strokes are faint after 28x28 BOX resize)
+        disp = np.clip(img / max(float(img.max()), 1e-6), 0.0, 1.0)
+        disp = np.power(disp, 0.72) if dom == 'TU' else disp
+        ax.imshow(1.0 - disp, cmap='gray', vmin=0.0, vmax=1.0, interpolation='nearest')
         ax.set_xticks([]); ax.set_yticks([])
         border_c = '#16A34A' if not is_reg else '#DC2626'
         for sp in ax.spines.values():

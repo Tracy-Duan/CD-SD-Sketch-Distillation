@@ -1,0 +1,10 @@
+{
+  "note": "Locked 125-class validation/test tensor payload SHA-256 checksums for deterministic split verification.",
+  "seed": 6302,
+  "holdout_tensor_payload_sha256": {
+    "quick/val": "f596aee38209db62363b6df5e1beaf2f07e056900dbe2c1eb06ad066b95e0bf4",
+    "quick/test": "99abfcc3e334be596347e66df8b798a6ed6d214e1432fcf30078f2df104b515a",
+    "tu/val": "cc661fe07966253bd713a20410d1eb7e53f35b894e86cc18d11a408059f52ef7",
+    "tu/test": "20585bd7a30a0d3f640687f6811b5858446e69ed1a71d82e12a0a4f1db785996"
+  }
+}

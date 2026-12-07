@@ -12,6 +12,7 @@ from pathlib import Path
 
 ORIG_ROOT = Path(os.environ.get('DOODLE_ROOT', Path(__file__).resolve().parent.parent / 'data_prep'))
 if str(ORIG_ROOT) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
     sys.path.insert(0, str(ORIG_ROOT))
 
 from train_research import SketchResNet

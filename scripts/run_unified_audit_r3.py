@@ -1,12 +1,11 @@
 """SCI R3 / Phase-1 Final Master Unified Deterministic FP32 Audit:
-- Evaluates ALL 33 local student checkpoints (24 prior + 9 new B-tier strengthening runs:
+- Evaluates ALL 29 local student checkpoints (24 prior + 5 B-tier strengthening runs:
     B_sketchanet, B_sketchanet_cdsd,
-    E3_fitnets_s6302, E3_fitnets_s2025, E3_fitnets_s42,
-    MS_resnet18_sup_s2025, MS_resnet18_sup_s42, MS_resnet18_cdsd_s2025, MS_resnet18_cdsd_s42)
-  + 3 cloud teachers = 36 controlled evaluations total!
+    E3_fitnets_s6302, E3_fitnets_s2025, E3_fitnets_s42)
+  + 3 cloud teachers = 32 controlled evaluations total!
 - Computes exact analytical MACs for SketchANet28 alongside all prior 5 student backbones + ViT-B/16.
 - Runs exact two-sided binomial McNemar tests (with hard assertion correct(B)-correct(A) == n01-n10)
-  for ALL Student-vs-Student, FitNets-vs-E3/E2/E1, Sketch-a-Net, ResNet-18 3-seed, and Teacher-vs-Student pairs.
+  for ALL Student-vs-Student, FitNets-vs-E3/E2/E1, E4-vs-E3, Few-Shot, Cross-Backbone (single-seed), and Teacher-vs-Student pairs.
 - Strict last-step rounding from raw unrounded correct/n counts for all 3-seed means, SDs, and pp deltas.
 - Saves: experiments/unified_master_audit_r3.json + experiments/unified_preds/*.npz
 """
@@ -22,6 +21,7 @@ import torch
 ORIG_ROOT = Path(os.environ.get('DOODLE_ROOT', Path(__file__).resolve().parent.parent / 'data_prep'))
 SCI_ROOT = Path(os.environ.get('CDSD_ROOT', Path(__file__).resolve().parent.parent))
 sys.path.insert(0, str(ORIG_ROOT))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(SCI_ROOT))
 
 from train import CATS, splits
@@ -48,14 +48,6 @@ def load_any_student(name: str, device: torch.device):
         return m.backbone.eval()
     if name.startswith('E3_fitnets_'):
         m = StudentFitNets(num_classes=len(CATS), width=64, dropout=0.25, hint_dim=512).to(device)
-        m.load_state_dict(torch.load(ckpt, map_location=device, weights_only=True))
-        return m.backbone.eval()
-    if name.startswith('MS_resnet18_sup_'):
-        m = build_backbone('resnet18', num_classes=len(CATS)).to(device)
-        m.load_state_dict(torch.load(ckpt, map_location=device, weights_only=True))
-        return m.eval()
-    if name.startswith('MS_resnet18_cdsd_'):
-        m = ResNet18WithProjector(num_classes=len(CATS)).to(device)
         m.load_state_dict(torch.load(ckpt, map_location=device, weights_only=True))
         return m.backbone.eval()
     return _orig_load_student_model(name, device)
@@ -216,13 +208,16 @@ def main():
         ('s6302_E3_vs_FitNets', 'E3_fitnets_s6302', 'E3_plus_feat_kd'),
         ('s2025_E3_vs_FitNets', 'E3_fitnets_s2025', 'MS_E3_s2025'),
         ('s42_E3_vs_FitNets', 'E3_fitnets_s42', 'MS_E3_s42'),
+        # E4 ablation vs E3 & student-side few-shot pairs (seed 6302)
+        ('s6302_E4_vs_E3', 'E3_plus_feat_kd', 'E4_full_cdsd'),
+        ('s6302_FS5_E3_vs_E1', 'FS5_E1_sup', 'FS5_E3_cdsd'),
+        ('s6302_FS10_E3_vs_E1', 'FS10_E1_sup', 'FS10_E3_cdsd'),
+        ('s6302_FS20_E3_vs_E1', 'FS20_E1_sup', 'FS20_E3_cdsd'),
         # Pure-vision teacher control
         ('s6302_E3_clip_vs_vision', 'E3_vision_teacher', 'E3_plus_feat_kd'),
         ('s6302_E3_vision_vs_E1', 'E1_plus_morph', 'E3_vision_teacher'),
-        # Cross-backbone pairs (including ResNet-18 all 3 seeds + Sketch-a-Net!)
+        # Cross-backbone pairs (single-seed 6302: ResNet-18, EfficientNet-B0, Sketch-a-Net)
         ('s6302_ResNet18_CDSD_vs_Sup', 'B_resnet18', 'B_resnet18_cdsd'),
-        ('s2025_ResNet18_CDSD_vs_Sup', 'MS_resnet18_sup_s2025', 'MS_resnet18_cdsd_s2025'),
-        ('s42_ResNet18_CDSD_vs_Sup', 'MS_resnet18_sup_s42', 'MS_resnet18_cdsd_s42'),
         ('EffNetB0_CDSD_vs_Sup', 'B_efficientnet_b0', 'B_efficientnet_b0_cdsd'),
         ('SketchANet_CDSD_vs_Sup', 'B_sketchanet', 'B_sketchanet_cdsd'),
         # Teacher vs Student exact binomial McNemar tests
@@ -242,7 +237,7 @@ def main():
                 'tta_tu': mcnemar_exact_binomial(preds_map[a]['tu_tta'], preds_map[b]['tu_tta'], tu_y),
             }
 
-    # 3-Seed unrounded summaries (E1, E2, E3_fitnets, E3, ResNet18_Sup, ResNet18_CDSD)
+    # 3-Seed unrounded summaries (E1, E2, E3_FitNets, E3)
     ms_summary = {}
     raw_accs = {}
     groups_3seed = [
@@ -250,8 +245,6 @@ def main():
         ('E2', ['E2_plus_logit_kd', 'MS_E2_s2025', 'MS_E2_s42']),
         ('E3_FitNets', ['E3_fitnets_s6302', 'E3_fitnets_s2025', 'E3_fitnets_s42']),
         ('E3', ['E3_plus_feat_kd', 'MS_E3_s2025', 'MS_E3_s42']),
-        ('ResNet18_Sup', ['B_resnet18', 'MS_resnet18_sup_s2025', 'MS_resnet18_sup_s42']),
-        ('ResNet18_CDSD', ['B_resnet18_cdsd', 'MS_resnet18_cdsd_s2025', 'MS_resnet18_cdsd_s42']),
     ]
     for key, names in groups_3seed:
         if not all(n in unified_metrics for n in names):
@@ -282,7 +275,6 @@ def main():
         ('E3_FitNets', 'E1', 'FitNets_minus_E1'),
         ('E3_FitNets', 'E2', 'FitNets_minus_E2'),
         ('E3', 'E3_FitNets', 'E3_minus_FitNets'),
-        ('ResNet18_CDSD', 'ResNet18_Sup', 'ResNet18_CDSD_minus_Sup'),
     ]:
         if k1 in raw_accs and k2 in raw_accs:
             ms_deltas[tag] = {}

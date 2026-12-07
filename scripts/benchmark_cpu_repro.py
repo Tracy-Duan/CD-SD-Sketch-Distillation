@@ -16,7 +16,7 @@ import numpy as np
 
 SCI_ROOT = Path(os.environ.get('CDSD_ROOT', Path(__file__).resolve().parent.parent))
 ORIG_ROOT = Path(os.environ.get('DOODLE_ROOT', Path(__file__).resolve().parent.parent / 'data_prep'))
-PY = r'<DATA_PREP_ROOT>\.venv\Scripts\python.exe'
+PY = sys.executable
 
 
 def get_system_env() -> dict:
@@ -41,6 +41,7 @@ def worker_run(threads: int):
     import torch
     import torchvision.models as tvm
     sys.path.insert(0, str(ORIG_ROOT))
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
     sys.path.insert(0, str(SCI_ROOT))
     from train_backbones import build_backbone
 

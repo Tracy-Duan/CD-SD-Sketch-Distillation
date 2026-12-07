@@ -59,7 +59,7 @@ def make_fig1(r3, clip_eval):
     um = r3['unified_fp32_metrics']
     ms = r3['multi_seed_3seed_unrounded']
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.4, 4.7), gridspec_kw={'width_ratios': [1.35, 1.12]})
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.0, 4.9), gridspec_kw={'width_ratios': [1.28, 1.24]})
 
     # Panel (a): Single-View Progressive Ablation + FitNets + Pure-Vision Control (Seed 6302)
     names = ['E0_student_base', 'E1_plus_morph', 'E2_plus_logit_kd', 'E3_fitnets_s6302', 'E3_plus_feat_kd', 'E4_full_cdsd', 'E3_vision_teacher']
@@ -80,20 +80,20 @@ def make_fig1(r3, clip_eval):
     for bars in (b1, b2):
         for bar in bars:
             h = bar.get_height()
-            ax1.text(bar.get_x() + bar.get_width() / 2, h + 0.22, f'{h:.2f}', ha='center', va='bottom', fontsize=6.9, fontweight='bold')
+            ax1.text(bar.get_x() + bar.get_width() / 2, h + 0.22, f'{h:.2f}', ha='center', va='bottom', fontsize=6.8, fontweight='bold')
 
     ax1.set_xticks(x)
     ax1.set_xticklabels(labels, fontsize=8.2)
     ax1.set_ylim(67.5, 86.4)
     ax1.set_ylabel('FP32 Single-View Top-1 Accuracy (%)')
-    ax1.set_title('(a) Ablation, FitNets & Pure-Vision Control (Seed 6302, SV)')
-    ax1.legend(loc='lower right', fontsize=7.5, ncol=2)
+    ax1.set_title('(a) Ablation, FitNets-Style L2 & Pure-Vision Control (Seed 6302, SV)')
+    ax1.legend(loc='lower right', fontsize=7.4, ncol=2)
 
     # Panel (b): 3-Seed Decomposition (E1 vs E2 vs E3-FitNets vs E3 Cosine)
     cats = ['QD\n(SV)', 'QD\n(TTA)', 'TU\n(SV)', 'TU\n(TTA)']
     keys = ['sv_qd', 'tta_qd', 'sv_tu', 'tta_tu']
     x2 = np.arange(len(cats))
-    w2 = 0.195
+    w2 = 0.20
 
     for idx, (mkey, lbl, col) in enumerate([
         ('E1', 'E1: Supervised + Morph', '#94A3B8'),
@@ -106,11 +106,12 @@ def make_fig1(r3, clip_eval):
         pos = x2 + (idx - 1.5) * w2
         ax2.bar(pos, means, w2, yerr=sds, capsize=2.5, label=lbl, color=col, alpha=0.92, edgecolor='#334155', linewidth=0.45)
         for p, m, s in zip(pos, means, sds):
-            ax2.text(p, m + s + 0.12, f'{m:.2f}', ha='center', va='bottom', fontsize=6.4, fontweight='bold', color='#1E293B')
+            ax2.text(p, m + s + 0.14, f'{m:.2f}', ha='center', va='bottom', fontsize=6.6,
+                     fontweight='bold', color='#1E293B', rotation=90)
 
     ax2.set_xticks(x2)
     ax2.set_xticklabels(cats)
-    ax2.set_ylim(78.0, 84.5)
+    ax2.set_ylim(78.0, 85.4)
     ax2.set_ylabel('3-Seed Mean ± SD Top-1 (%)')
     ax2.set_title('(b) 3-Seed Comparison: E1 vs. E2 vs. FitNets vs. E3 (6302, 2025, 42)')
     ax2.legend(loc='lower right', fontsize=7.4)
@@ -143,10 +144,10 @@ def make_fig2(r3):
 
     ax1.set_xticks(x_pos)
     ax1.set_xticklabels(['5-shot\n(625 TU)', '10-shot\n(1,250 TU)', '20-shot\n(2,500 TU)', 'Full 56-shot\n(7,000 TU)'])
-    ax1.set_xlabel('Student TU Budget (Teacher: 7,000 TU; Val: 1,500 TU)')
+    ax1.set_xlabel('Student TU Budget (Teacher: 7,000 TU; Val: 22.5k QD + 1.5k TU)')
     ax1.set_ylabel('TU-Berlin FP32 Single-View Top-1 (%)')
     ax1.set_ylim(64.0, 84.0)
-    ax1.set_title('(a) Student-Side Few-Shot TU-Berlin Transfer')
+    ax1.set_title('(a) Student-Side TU Label-Budget Ablation (Single Draw)')
     ax1.legend(loc='lower right', fontsize=8.4)
 
     ax2.plot(x_pos, e1_qd, marker='s', linewidth=2.0, markersize=7, color=C_SLATE, linestyle='--', label='E1: Supervised + Morph (SV)')
@@ -172,8 +173,9 @@ def make_fig3(r3, clip_eval):
     um = r3['unified_fp32_metrics']
     eff = {r['arch']: r for r in r3['exact_macs']}
     t1 = r3['table1_unrounded_derived']
+    mc = r3['exact_binomial_mcnemar']
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.2, 4.8), gridspec_kw={'width_ratios': [1.18, 1.22]})
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.8, 5.0), gridspec_kw={'width_ratios': [1.22, 1.24]})
 
     clip_sv_mean = 0.5 * (clip_eval['single_view']['quick_test']['correct'] / 22500 + clip_eval['single_view']['tu_test']['correct'] / 1500) * 100.0
     pts = [
@@ -184,6 +186,7 @@ def make_fig3(r3, clip_eval):
         ('Sketch-a-Net + CD-SD', eff['sketchanet_28']['macs_M'], t1['B_sketchanet_cdsd']['sv_mean'], C_GREEN, 'P'),
         ('ConvNeXt-Tiny', eff['convnext_tiny']['macs_M'], t1['B_convnext_tiny']['sv_mean'], C_RED, 'X'),
         ('SketchResNet (E1)', eff['sketch_resnet']['macs_M'], t1['E1_plus_morph']['sv_mean'], C_AMBER, 's'),
+        ('SketchResNet + FitNets', eff['sketch_resnet']['macs_M'], t1['E3_fitnets_s6302']['sv_mean'], C_GREEN, '^'),
         ('SketchResNet + CD-SD', eff['sketch_resnet']['macs_M'], t1['E3_plus_feat_kd']['sv_mean'], C_BLUE, '*'),
         ('ResNet-18 (Sup)', eff['resnet18']['macs_M'], t1['B_resnet18']['sv_mean'], C_SLATE, 's'),
         ('ResNet-18 + CD-SD', eff['resnet18']['macs_M'], t1['B_resnet18_cdsd']['sv_mean'], C_PURPLE, 'D'),
@@ -193,66 +196,80 @@ def make_fig3(r3, clip_eval):
         'MobileNetV3-S': (8, -6),
         'EfficientNet-B0 (Sup)': (-35, -24),
         'EfficientNet-B0 + CD-SD': (-42, 8),
-        'Sketch-a-Net (Sup)': (7, -18),
+        'Sketch-a-Net (Sup)': (7, -20),
         'Sketch-a-Net + CD-SD': (7, 5),
         'ConvNeXt-Tiny': (8, -12),
-        'SketchResNet (E1)': (-102, -16),
-        'SketchResNet + CD-SD': (-114, 7),
-        'ResNet-18 (Sup)': (8, -12),
-        'ResNet-18 + CD-SD': (8, 4),
+        'SketchResNet (E1)': (-102, -18),
+        'SketchResNet + FitNets': (-128, 16),
+        'SketchResNet + CD-SD': (-128, -10),
+        'ResNet-18 (Sup)': (8, -14),
+        'ResNet-18 + CD-SD': (8, 5),
         'CLIP ViT-B/16 (224px)': (-74, -28),
     }
     for name, macs, acc, col, mk in pts:
-        sz = 210 if mk == '*' else 82
-        ax1.scatter(macs, acc, s=sz, color=col, marker=mk, zorder=4, edgecolors='white', linewidth=0.75)
+        sz = 145 if mk == '*' else (88 if 'FitNets' in name else 78)
+        zo = 6 if 'FitNets' in name else (5 if mk == '*' else 4)
+        ax1.scatter(macs, acc, s=sz, color=col, marker=mk, zorder=zo, edgecolors='white', linewidth=0.75)
         dx, dy = offsets[name]
-        fw = 'bold' if ('CD-SD' in name or 'CLIP' in name) else 'normal'
+        fw = 'bold' if ('CD-SD' in name or 'FitNets' in name or 'CLIP' in name) else 'normal'
+        ap = dict(arrowstyle='-', color=col, lw=0.7, alpha=0.75) if name in ('SketchResNet + FitNets', 'SketchResNet + CD-SD') else None
         ax1.annotate(f'{name}\n({acc:.2f}%)', xy=(macs, acc), xytext=(dx, dy), textcoords='offset points',
-                     fontsize=7.3, fontweight=fw, color=col)
+                     fontsize=7.1, fontweight=fw, color=col, arrowprops=ap)
 
     ax1.set_xscale('log')
     ax1.set_xlim(3.0, 38000)
-    ax1.set_ylim(67.5, 84.6)
+    ax1.set_ylim(67.5, 85.0)
     ax1.set_xlabel('Compute Cost: MACs (Millions, Log Scale; 1 MAC = 1 Mul-Add)')
-    ax1.set_ylabel('Mean Dual-Domain Single-View Top-1 (%)')
-    ax1.set_title('(a) Single-View Accuracy vs. MACs Pareto Frontier')
+    ax1.set_ylabel('Equal-Weight Dual-Domain Single-View Top-1 (%)')
+    ax1.set_title('(a) Selected Models: Accuracy vs. Analytical MACs (Seed 6302)')
 
-    # Panel (b): 4 Architectures across 3 Backbone Families (Plain Sketch-a-Net, MBConv, ResNet)
+    # Panel (b): 4 Architectures across 3 Backbone Families (Seed 6302, Single-View, with exact McNemar markers)
     groups = ['Sketch-a-Net\nQD', 'Sketch-a-Net\nTU', 'EffNet-B0\nQD', 'EffNet-B0\nTU',
               'SketchRes\nQD', 'SketchRes\nTU', 'ResNet-18\nQD', 'ResNet-18\nTU']
     pairs = [
-        ('B_sketchanet', 'B_sketchanet_cdsd', 'sv_qd'),
-        ('B_sketchanet', 'B_sketchanet_cdsd', 'sv_tu'),
-        ('B_efficientnet_b0', 'B_efficientnet_b0_cdsd', 'sv_qd'),
-        ('B_efficientnet_b0', 'B_efficientnet_b0_cdsd', 'sv_tu'),
-        ('E1_plus_morph', 'E3_plus_feat_kd', 'sv_qd'),
-        ('E1_plus_morph', 'E3_plus_feat_kd', 'sv_tu'),
-        ('B_resnet18', 'B_resnet18_cdsd', 'sv_qd'),
-        ('B_resnet18', 'B_resnet18_cdsd', 'sv_tu'),
+        ('B_sketchanet', 'B_sketchanet_cdsd', 'sv_qd', 'SketchANet_CDSD_vs_Sup'),
+        ('B_sketchanet', 'B_sketchanet_cdsd', 'sv_tu', 'SketchANet_CDSD_vs_Sup'),
+        ('B_efficientnet_b0', 'B_efficientnet_b0_cdsd', 'sv_qd', 'EffNetB0_CDSD_vs_Sup'),
+        ('B_efficientnet_b0', 'B_efficientnet_b0_cdsd', 'sv_tu', 'EffNetB0_CDSD_vs_Sup'),
+        ('E1_plus_morph', 'E3_plus_feat_kd', 'sv_qd', 's6302_E3_vs_E1'),
+        ('E1_plus_morph', 'E3_plus_feat_kd', 'sv_tu', 's6302_E3_vs_E1'),
+        ('B_resnet18', 'B_resnet18_cdsd', 'sv_qd', 's6302_ResNet18_CDSD_vs_Sup'),
+        ('B_resnet18', 'B_resnet18_cdsd', 'sv_tu', 's6302_ResNet18_CDSD_vs_Sup'),
     ]
-    sup_vals = [um[a][sk]['top1'] for a, _, sk in pairs]
-    kd_vals = [um[b][sk]['top1'] for _, b, sk in pairs]
-    deltas = [(um[b][sk]['correct'] - um[a][sk]['correct']) / um[a][sk]['n'] * 100.0 for a, b, sk in pairs]
+    sup_vals = [um[a][sk]['top1'] for a, _, sk, _ in pairs]
+    kd_vals = [um[b][sk]['top1'] for _, b, sk, _ in pairs]
+    deltas = [(um[b][sk]['correct'] - um[a][sk]['correct']) / um[a][sk]['n'] * 100.0 for a, b, sk, _ in pairs]
+    pvals = [mc[mk][sk]['p_exact_binomial'] for _, _, sk, mk in pairs]
+
+    def p_tag(p):
+        if p < 1e-3:
+            return '***'
+        if p < 1e-2:
+            return '**'
+        if p < 0.05:
+            return '*'
+        return 'ns'
 
     x = np.arange(len(groups))
-    w = 0.36
+    w = 0.35
     ax2.bar(x - w / 2, sup_vals, w, label='Supervised + Morph (SV)', color='#94A3B8', edgecolor='#475569')
     ax2.bar(x + w / 2, kd_vals, w, label='+ CD-SD (SV)', color=C_PURPLE, alpha=0.90)
-    for i, d in enumerate(deltas):
-        ax2.text(x[i] + w / 2, kd_vals[i] + 0.18, f'+{d:.2f}', ha='center', va='bottom', fontsize=7.2, fontweight='bold', color=C_PURPLE)
+    for i, (d, pv) in enumerate(zip(deltas, pvals)):
+        ax2.text(x[i] + w / 2, kd_vals[i] + 0.18, f'+{d:.2f}\n({p_tag(pv)})',
+                 ha='center', va='bottom', fontsize=6.6, fontweight='bold', color=C_PURPLE, linespacing=1.05)
     ax2.set_xticks(x)
-    ax2.set_xticklabels(groups, fontsize=7.6)
-    ax2.set_ylim(72.5, 85.2)
+    ax2.set_xticklabels(groups, fontsize=7.2, rotation=22, ha='right')
+    ax2.set_ylim(72.0, 86.2)
     ax2.set_ylabel('FP32 Single-View Top-1 Accuracy (%)')
-    ax2.set_title('(b) Cross-Architecture CD-SD Gains (4 Models, 3 Families)')
-    ax2.legend(loc='lower right', fontsize=8.0)
+    ax2.set_title('(b) Cross-Architecture Point Estimates (Seed 6302, SV)')
+    ax2.legend(loc='upper left', fontsize=7.8)
 
     fig.tight_layout()
     save_both(fig, 'fig3_pareto_and_cross_arch')
 
 
 def make_fig4(r2_pc, grad_probe):
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.6, 4.7), gridspec_kw={'width_ratios': [1.2, 1.05]})
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.2, 4.8), gridspec_kw={'width_ratios': [1.26, 1.05]})
 
     pc = r2_pc['per_class_e3_vs_e1']['tta']['tu']
     rows = sorted(pc['top10_improved'] + pc['bottom5'], key=lambda r: (r['delta_samples'], r['e3_correct']))
@@ -265,19 +282,19 @@ def make_fig4(r2_pc, grad_probe):
     ax1.barh(y_pos, deltas, color=colors, alpha=0.88, edgecolor='#334155', linewidth=0.5)
     ax1.axvline(0, color='#0F172A', linewidth=1.0)
     for y, d, ds in zip(y_pos, deltas, dsamps):
-        off = 0.6 if d >= 0 else -0.6
+        off = 0.8 if d >= 0 else -0.8
         ha = 'left' if d >= 0 else 'right'
-        ax1.text(d + off, y, f'{ds:+d}/12 ({d:+.1f}%)', va='center', ha=ha, fontsize=7.6, fontweight='bold',
+        ax1.text(d + off, y, f'{ds:+d}/12 ({d:+.1f}%)', va='center', ha=ha, fontsize=7.5, fontweight='bold',
                  color=C_TEAL if d > 0 else C_RED)
     ax1.set_yticks(y_pos)
-    ax1.set_yticklabels(names, fontsize=8.6)
-    ax1.set_xlim(-27, 36)
+    ax1.set_yticklabels(names, fontsize=8.5)
+    ax1.set_xlim(-39.5, 39.5)
     ax1.set_xlabel('TU-Berlin TTA Top-1 Delta: E3 − E1 (% and samples / 12)')
     ax1.set_title('(a) Per-Class Impact on TU-Berlin (48 ↑ / 54 = / 23 ↓)')
 
-    # Panel (b): Direct Weighted Projector Gradient Conflict Probe (40 batches)
+    # Panel (b): Direct Weighted Projector Gradient Probe (40 batches)
     order = ['at_early_step50_tau0.07', 'at_converged_E3_tau0.07', 'at_converged_E4_tau0.07', 'at_converged_E4_tau0.20']
-    glabels = ['Early\nStep 50\n(τ=0.07)', 'Converged E3\nBefore TPA\n(τ=0.07)', 'Converged E4\nJoint Opt\n(τ=0.07)', 'Converged E4\nSofter τ\n(τ=0.20)']
+    glabels = ['Fresh-Init\nStep 50\n(τ=0.07)', 'Converged E3\n(No TPA)\n(τ=0.07)', 'Converged E4\n(Joint Opt)\n(τ=0.07)', 'Converged E4\n(Probed τ=0.20)']
     gmeans = [grad_probe[k]['grad_cos_mean'] for k in order]
     gsds = [grad_probe[k]['grad_cos_std'] for k in order]
     gnegs = [grad_probe[k]['neg_fraction_pct'] for k in order]
@@ -289,12 +306,13 @@ def make_fig4(r2_pc, grad_probe):
     for x, m, s, neg in zip(gx, gmeans, gsds, gnegs):
         va = 'top' if m < 0 else 'bottom'
         y_txt = m - s - 0.04 if m < 0 else m + s + 0.03
-        ax2.text(x, y_txt, f'{m:+.3f}\n({neg:.0f}% neg)', ha='center', va=va, fontsize=8.0, fontweight='bold', color='#1E293B')
+        neg_str = f'{neg:.1f}%' if neg % 1 != 0 else f'{neg:.0f}%'
+        ax2.text(x, y_txt, f'{m:+.4f}\n({neg_str} neg)', ha='center', va=va, fontsize=7.8, fontweight='bold', color='#1E293B')
     ax2.set_xticks(gx)
-    ax2.set_xticklabels(glabels, fontsize=8.3)
-    ax2.set_ylim(-1.05, 0.25)
+    ax2.set_xticklabels(glabels, fontsize=8.0)
+    ax2.set_ylim(-1.05, 0.27)
     ax2.set_ylabel('Weighted Grad Cosine cos(∇ψ(2L_feat), ∇ψ(0.5L_TPA))')
-    ax2.set_title('(b) Direct Shared-Projector Gradient Opposition (40 Batches)')
+    ax2.set_title('(b) Shared-Projector Gradient Cosine Probe (40 Batches)')
 
     fig.tight_layout()
     save_both(fig, 'fig4_per_class_and_diagnostics')
